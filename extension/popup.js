@@ -22,13 +22,16 @@ function setStatus(text, isError = false) {
 }
 
 function hideErrorDetail() {
-  elements.errorDetail.textContent = "";
-  elements.errorDetail.classList.add("hidden");
+  elements.errorDetail.classList.remove("visible");
+  // Clear text after transition completes
+  setTimeout(() => { elements.errorDetail.textContent = ""; }, 200);
 }
 
 function showErrorDetail(text) {
   elements.errorDetail.textContent = text;
-  elements.errorDetail.classList.remove("hidden");
+  // Force reflow so the transition triggers
+  void elements.errorDetail.offsetHeight;
+  elements.errorDetail.classList.add("visible");
 }
 
 function sanitizeCompanyName(name) {
@@ -103,6 +106,13 @@ async function tryAutofillJobDescription() {
     const response = await chrome.tabs.sendMessage(tab.id, { type: "GET_JOB_DESCRIPTION" });
     if (response?.jobDescription) {
       elements.jd.value = response.jobDescription;
+      // Brief highlight flash so user registers the auto-fill
+      elements.jd.classList.remove("autofill-flash");
+      void elements.jd.offsetHeight;
+      elements.jd.classList.add("autofill-flash");
+      elements.jd.addEventListener("animationend", () => {
+        elements.jd.classList.remove("autofill-flash");
+      }, { once: true });
     }
   } catch {
     // Content script may not be available on this page.
@@ -112,7 +122,7 @@ async function tryAutofillJobDescription() {
 async function handleTailorClick() {
   hideErrorDetail();
   pendingPdfBase64 = null;
-  elements.companyRow.classList.add("hidden");
+  elements.companyRow.classList.remove("visible", "auto-detected");
 
   const jobDescription = elements.jd.value.trim();
   if (!jobDescription) {
@@ -136,6 +146,7 @@ async function handleTailorClick() {
   }
 
   elements.tailorBtn.disabled = true;
+  elements.tailorBtn.classList.add("is-generating");
   setStatus("Generating…");
 
   try {
@@ -169,17 +180,21 @@ async function handleTailorClick() {
     if (companyName) {
       await downloadPdf(pendingPdfBase64, companyName);
       pendingPdfBase64 = null;
+      // Brief success flash on button
+      elements.tailorBtn.classList.add("is-success");
+      setTimeout(() => elements.tailorBtn.classList.remove("is-success"), 600);
       return;
     }
 
     elements.company.value = "Company";
-    elements.companyRow.classList.remove("hidden");
+    elements.companyRow.classList.add("visible", "auto-detected");
     setStatus("Enter company name, then press Enter or click Tailor Resume again to download.");
   } catch (err) {
     const message = err instanceof Error ? err.message : "Network request failed.";
     setStatus(message, true);
   } finally {
     elements.tailorBtn.disabled = false;
+    elements.tailorBtn.classList.remove("is-generating");
   }
 }
 
@@ -191,11 +206,11 @@ async function handleCompanyDownload() {
   const companyName = elements.company.value.trim() || "Company";
   await downloadPdf(pendingPdfBase64, companyName);
   pendingPdfBase64 = null;
-  elements.companyRow.classList.add("hidden");
+  elements.companyRow.classList.remove("visible", "auto-detected");
 }
 
 elements.tailorBtn.addEventListener("click", async () => {
-  if (pendingPdfBase64 && !elements.companyRow.classList.contains("hidden")) {
+  if (pendingPdfBase64 && elements.companyRow.classList.contains("visible")) {
     await handleCompanyDownload();
     return;
   }
