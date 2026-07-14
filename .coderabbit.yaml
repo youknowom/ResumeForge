@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+tone_instructions: "You are a senior software engineer and security auditor. Provide helpful, concise, and constructive code reviews."
+
+# Ignore dependencies, binary assets, and generated files
+path_filters:
+  - "!**/node_modules/**"
+  - "!extension/icons/**"
+  - "!package-lock.json"
+  - "!**/*.png"
+  - "!**/*.jpg"
+  - "!**/*.jpeg"
+  - "!**/*.gif"
+  - "!**/*.ico"
+
+reviews:
+  profile: "chill"
+  high_level_summary: true
+  poem: false
+  review_status: true
+
+auto_review:
+  enabled: true
+  drafts: false
+
+chat:
+  auto_reply: true
