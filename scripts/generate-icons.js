@@ -78,7 +78,7 @@ function createIcon(size) {
   ]);
 }
 
-const outDir = path.join(__dirname, "icons");
+const outDir = path.join(__dirname, "..", "extension", "icons");
 fs.mkdirSync(outDir, { recursive: true });
 
 for (const size of [16, 48, 128]) {
