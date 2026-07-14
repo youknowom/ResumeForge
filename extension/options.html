@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResumeForge Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="top-notch">
+      <span class="logo-text">ResumeForge Settings</span>
+    </header>
+
+    <main class="content">
+      <section>
+        <label class="field-label" for="backend-url">Backend URL</label>
+        <input id="backend-url" type="url" placeholder="https://your-project.vercel.app/api/tailor" />
+      </section>
+
+      <section>
+        <label class="field-label" for="backend-secret">Backend secret (optional)</label>
+        <input id="backend-secret" type="password" placeholder="Matches RESUMEFORGE_SECRET on server" />
+      </section>
+
+      <section>
+        <label class="field-label" for="resume-tex">Base resume (.tex)</label>
+        <textarea id="resume-tex" rows="24" spellcheck="false"></textarea>
+      </section>
+
+      <button id="save-btn" type="button">Save</button>
+      <p id="status" class="status" aria-live="polite"></p>
+    </main>
+
+    <script src="options.js" type="module"></script>
+  </body>
+</html>

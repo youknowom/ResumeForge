@@ -1,0 +1,12 @@
+{
+  "name": "resumeforge-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "postinstall": "node -e \"require('node-latex-compiler')\""
+  },
+  "dependencies": {
+    "node-latex-compiler": "^1.0.5"
+  }
+}
