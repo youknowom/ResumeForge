@@ -25,7 +25,18 @@ saveBtn.addEventListener("click", async () => {
     [STORAGE_KEYS.backendSecret]: backendSecretInput.value.trim(),
     [STORAGE_KEYS.resumeTex]: resumeTexInput.value,
   });
+
+  // Brief button confirmation flash
+  saveBtn.classList.add("is-saved");
+  setTimeout(() => saveBtn.classList.remove("is-saved"), 600);
+
+  // Fade-in status text, then fade out after a beat
   status.textContent = "Saved.";
+  status.classList.add("visible");
+  clearTimeout(status._fadeTimer);
+  status._fadeTimer = setTimeout(() => {
+    status.classList.remove("visible");
+  }, 1800);
 });
 
 loadSettings();
